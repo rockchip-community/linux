@@ -778,6 +778,7 @@ int dp_altmode_probe(struct typec_altmode *alt)
 	 * failure for an ordinary ordering race.
 	 */
 	if (typec_altmode_get_data_role(alt) != TYPEC_HOST) {
+		dev_err(alt->dev.parent->parent, "Cannot probe DP AltMode as data-role is not HOST\n");
 		typec_altmode_put_plug(plug);
 		return -EPROBE_DEFER;
 	}
@@ -788,6 +789,7 @@ int dp_altmode_probe(struct typec_altmode *alt)
 	    !(DP_CAP_PIN_ASSIGN_UFP_D(port->vdo) &
 	      DP_CAP_PIN_ASSIGN_DFP_D(alt->vdo))) {
 		typec_altmode_put_plug(plug);
+		dev_err(alt->dev.parent->parent, "Cannot probe DP AltMode due to incorrect pin assignment\n");
 		return -ENODEV;
 	}
 
